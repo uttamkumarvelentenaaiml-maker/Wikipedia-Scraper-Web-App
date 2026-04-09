@@ -1,0 +1,86 @@
+body {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    color: #202122;
+
+    /* Background */
+    background: url("/static/bg.jpg") no-repeat center center fixed;
+    background-size: cover;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Floating container */
+.main {
+    background: rgba(255, 255, 255, 0.95);
+    width: 750px;
+    padding: 40px;
+    border-radius: 12px;
+
+    text-align: center;
+
+    /* Hover animation */
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Hover effect */
+.main:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+/* Logo */
+.logo {
+    width: 90px;
+    margin-bottom: 10px;
+}
+
+/* Title */
+h1 {
+    font-size: 34px;
+    font-weight: normal;
+    margin-bottom: 25px;
+}
+
+/* Input */
+input {
+    padding: 12px;
+    width: 320px;
+    border: 1px solid #a2a9b1;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+/* Button */
+button {
+    padding: 12px 16px;
+    margin-left: 10px;
+    border-radius: 4px;
+    border: none;
+    background: #3366cc;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #447ff5;
+}
+
+/* Output centered */
+#output {
+    margin-top: 40px;
+    min-height: 80px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    line-height: 1.6;
+    font-size: 16px;
+    color: #444;
+}

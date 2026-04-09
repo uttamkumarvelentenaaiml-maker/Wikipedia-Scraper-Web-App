@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Wikipedia Scanner</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="main">
+
+    <!-- Wikipedia Logo -->
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/63/Wikipedia-logo.png" class="logo">
+
+    <h1>Wikipedia Scanner</h1>
+
+    <input id="prompt" placeholder="Search topic...">
+    <button onclick="askAI()">Search</button>
+
+    <div id="output">Result will appear here</div>
+
+</div>
+
+<script>
+async function askAI() {
+    let prompt = document.getElementById("prompt").value;
+    let output = document.getElementById("output");
+
+    if (!prompt) {
+        output.innerText = "Enter a query";
+        return;
+    }
+
+    output.innerText = "Searching...";
+
+    let res = await fetch("/ask", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({query: prompt})
+    });
+
+    let data = await res.json();
+    output.innerText = data.response;
+}
+</script>
+
+</body>
+</html>
